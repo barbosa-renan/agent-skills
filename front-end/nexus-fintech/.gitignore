@@ -1,0 +1,51 @@
+# Angular / Node default .gitignore
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+npm-debug.log*
+
+# Angular build output
+dist/
+out-tsc/
+/build/
+.angular/
+
+# Temporary files
+tmp/
+.temp/
+.cache/
+
+# Logs
+logs
+*.log
+
+# Coverage
+coverage/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*.local
+
+# Misc
+.pnp/
+.pnp.js
+
+# Compiled source
+*.class
+*.war
+*.ear
