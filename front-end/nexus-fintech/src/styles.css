@@ -1,0 +1,221 @@
+/* NexusAI Design Tokens (dark-first) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Backgrounds */
+  --color-bg-base:        #0A0D0F;
+  --color-bg-surface:     #111518;
+  --color-bg-elevated:    #181D21;
+  --color-bg-overlay:     #1E2429;
+
+  /* Brand — Nexus Green */
+  --color-brand-500:      #00C896;
+  --color-brand-400:      #00E5A8;
+  --color-brand-300:      #33EDBA;
+  --color-brand-600:      #00A87E;
+  --color-brand-100:      #0A2E24;
+
+  /* Text */
+  --color-text-primary:   #F0F4F8;
+  --color-text-secondary: #8A97A8;
+  --color-text-muted:     #4D5B6B;
+  --color-text-inverse:   #0A0D0F;
+
+  /* Borders */
+  --color-border-subtle:  rgba(255,255,255,0.06);
+  --color-border-default: rgba(255,255,255,0.10);
+  --color-border-strong:  rgba(255,255,255,0.18);
+  --color-border-brand:   rgba(0,200,150,0.35);
+
+  /* Semantic */
+  --color-success:        #00C896;
+  --color-warning:        #F5A623;
+  --color-danger:         #E8445A;
+  --color-info:           #3B9EFF;
+
+  /* Financial */
+  --color-financial-positive: #00C896;
+  --color-financial-negative: #E8445A;
+  --color-financial-neutral:  #8A97A8;
+
+  /* Spacing (4px base) */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Border Radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm:    0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:    0 8px 24px rgba(0,0,0,0.6);
+  --shadow-brand: 0 0 20px rgba(0,200,150,0.2);
+  --shadow-focus: 0 0 0 3px rgba(0,200,150,0.25);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 15px;
+  --text-md:   17px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  32px;
+  --text-3xl:  48px;
+
+  /* Motion */
+  --duration-fast:   100ms;
+  --duration-base:   200ms;
+  --duration-slow:   350ms;
+  --easing-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light theme overrides */
+:root[data-theme='light'] {
+  --color-bg-base:        #FFFFFF;
+  --color-bg-surface:     #F6F8FA;
+  --color-bg-elevated:    #EBEEF2;
+  --color-text-primary:   #0A0D0F;
+  --color-text-secondary: #4D5B6B;
+  --color-border-subtle:  rgba(0,0,0,0.06);
+  --color-border-default: rgba(0,0,0,0.10);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.page-content {
+  padding-top: 60px; /* navbar compensation */
+}
+
+.section {
+  padding: var(--space-20) 0;
+}
+
+.section-sm {
+  padding: var(--space-12) 0;
+}
+
+.section-header {
+  margin-bottom: var(--space-12);
+}
+
+.section-header.centered {
+  text-align: center;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-brand-500);
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  font-size: clamp(var(--text-xl), 4vw, var(--text-2xl));
+  font-weight: 800;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  margin: 0 0 var(--space-4);
+}
+
+.section-subtitle {
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+  margin: 0;
+  max-width: 560px;
+}
+
+.section-header.centered .section-subtitle {
+  margin: 0 auto;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+/* Divider */
+.section-divider {
+  height: 1px;
+  background: var(--color-border-subtle);
+  border: none;
+  margin: 0;
+}
+
+/* Brand accent text */
+.brand-accent {
+  color: var(--color-brand-500);
+}
+
+/* Focus ring */
+:where(button, a, input, textarea, select):focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 var(--space-4); }
+  .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+  .section { padding: var(--space-12) 0; }
+}
+
+/* Import component styles */
+@import './styles/components/buttons.css';
+@import './styles/components/navbar.css';
+@import './styles/components/cards.css';
+@import './styles/components/forms.css';
+@import './styles/components/badges.css';
+@import './styles/components/tables.css';

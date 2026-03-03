@@ -7,49 +7,65 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   template: `
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="/">NexusAI</a>
+    <nav class="app-navbar">
+      <div class="navbar-inner">
+        <a class="navbar-brand" routerLink="/">
+          <span>Nexus</span><span class="brand-accent">AI</span>
+        </a>
+
         <button
           class="navbar-toggler"
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="menuOpen"
           aria-label="Toggle navigation"
         >
-          <span class="navbar-toggler-icon"></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
+
+        <div class="navbar-menu" [class.open]="menuOpen">
+          <ul class="navbar-links">
+            <li>
               <a
                 class="nav-link"
                 routerLink="/"
                 routerLinkActive="active"
                 [routerLinkActiveOptions]="{ exact: true }"
-                >Home</a
-              >
+                (click)="menuOpen = false"
+              >Home</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" routerLink="/about" routerLinkActive="active"
-                >Sobre</a
-              >
+            <li>
+              <a
+                class="nav-link"
+                routerLink="/about"
+                routerLinkActive="active"
+                (click)="menuOpen = false"
+              >Sobre</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" routerLink="/contact" routerLinkActive="active"
-                >Contato</a
-              >
-            </li>
-            <li class="nav-item ms-3">
-              <button class="btn btn-success btn-sm">Começar agora</button>
+            <li>
+              <a
+                class="nav-link"
+                routerLink="/contact"
+                routerLinkActive="active"
+                (click)="menuOpen = false"
+              >Contato</a>
             </li>
           </ul>
+          <div class="navbar-cta">
+            <button class="btn-primary btn-sm">Começar agora</button>
+          </div>
         </div>
       </div>
     </nav>
   `,
   styles: [],
 })
-export class NavbarComponent {}
+export class NavbarComponent {
+  menuOpen = false;
+
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
+  }
+}
